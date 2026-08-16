@@ -2,15 +2,19 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const Senator = () => {
+import type { SenateSection } from "./experience.types";
+
+interface SenatorProps {
+  activeSection: SenateSection;
+}
+
+const Senator = ({
+  activeSection,
+}: SenatorProps) => {
   const groupRef = useRef<THREE.Group>(null);
 
   const senator = useMemo(() => {
     const group = new THREE.Group();
-
-    /*
-     * MARBLE MATERIAL
-     */
 
     const marbleMaterial =
       new THREE.MeshStandardMaterial({
@@ -18,19 +22,13 @@ const Senator = () => {
         roughness: 0.9,
       });
 
-    /*
-     * HEAD
-     */
-
-    const headGeometry =
+    // Head
+    const head = new THREE.Mesh(
       new THREE.SphereGeometry(
         0.42,
         32,
         32,
-      );
-
-    const head = new THREE.Mesh(
-      headGeometry,
+      ),
       marbleMaterial,
     );
 
@@ -39,74 +37,93 @@ const Senator = () => {
 
     group.add(head);
 
-    /*
-     * BODY
-     */
-
-    const bodyGeometry =
+    // Body
+    const body = new THREE.Mesh(
       new THREE.CapsuleGeometry(
         0.75,
         1.5,
         8,
         16,
-      );
-
-    const body = new THREE.Mesh(
-      bodyGeometry,
+      ),
       marbleMaterial,
     );
 
     body.position.set(0, -1, 0);
+
     body.castShadow = true;
     body.receiveShadow = true;
 
     group.add(body);
 
-    /*
-     * SHOULDERS
-     */
-
-    const shoulderGeometry =
+    // Shoulders
+    const shoulders = new THREE.Mesh(
       new THREE.BoxGeometry(
         1.7,
         0.5,
         0.8,
-      );
-
-    const shoulders = new THREE.Mesh(
-      shoulderGeometry,
+      ),
       marbleMaterial,
     );
 
-    shoulders.position.set(0, -0.35, 0);
+    shoulders.position.set(
+      0,
+      -0.35,
+      0,
+    );
+
     shoulders.castShadow = true;
 
     group.add(shoulders);
 
-    /*
-     * POSITION
-     */
-
-    group.position.set(0, 2.1, -1.25);
+    group.position.set(
+      0,
+      2.1,
+      -1.25,
+    );
 
     return group;
   }, []);
 
-  /*
-   * SUBTLE BREATHING / MOVEMENT
-   */
-
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
 
-    groupRef.current.rotation.y =
-      Math.sin(clock.getElapsedTime() * 0.35) *
-      0.025;
+    let targetRotation = 0;
 
+    switch (activeSection) {
+      case "projects":
+        targetRotation = 0.22;
+        break;
+
+      case "skills":
+        targetRotation = -0.22;
+        break;
+
+      case "about":
+        targetRotation = 0;
+        break;
+
+      case "contact":
+        targetRotation = 0;
+        break;
+
+      default:
+        targetRotation = 0;
+    }
+
+    groupRef.current.rotation.y =
+      THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        targetRotation,
+        0.05,
+      );
+
+    // Very subtle breathing movement
     groupRef.current.position.y =
       2.1 +
-      Math.sin(clock.getElapsedTime() * 0.6) *
-        0.015;
+      Math.sin(
+        clock.getElapsedTime() * 0.6,
+      ) *
+        0.012;
   });
 
   return (

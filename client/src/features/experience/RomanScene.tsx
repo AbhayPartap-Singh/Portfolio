@@ -1,12 +1,21 @@
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
 
 import RomanEnvironment from "./RomanEnvironment";
 import Senator from "./Senator";
 import Throne from "./Throne";
+import CameraController from "./CameraController";
+import SceneLighting from "./SceneLighting";
 import { sceneConfig } from "./scene.config";
 
-const RomanScene = () => {
+import type { SenateSection } from "./experience.types";
+
+interface RomanSceneProps {
+  activeSection: SenateSection;
+}
+
+const RomanScene = ({
+  activeSection,
+}: RomanSceneProps) => {
   return (
     <Canvas
       shadows
@@ -34,39 +43,24 @@ const RomanScene = () => {
         ]}
       />
 
-      {/* Ambient light */}
-      <ambientLight intensity={0.35} />
-
-      {/* Main directional light */}
-      <directionalLight
-        position={[4, 8, 5]}
-        intensity={2}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+      <SceneLighting
+        activeSection={activeSection}
       />
 
-      {/* Warm light around the throne */}
-      <pointLight
-        position={[0, 3.5, -0.5]}
-        intensity={18}
-        distance={8}
-        color="#d8a85b"
-      />
+      
+
+     
 
       <RomanEnvironment />
 
       <Throne />
 
-      <Senator />
+      <Senator 
+        activeSection={activeSection}
+      />
 
-      {/* Development controls */}
-      <OrbitControls
-        enablePan={false}
-        minDistance={5}
-        maxDistance={11}
-        minPolarAngle={Math.PI / 3}
-        maxPolarAngle={Math.PI / 2}
+      <CameraController
+        activeSection={activeSection}
       />
     </Canvas>
   );
