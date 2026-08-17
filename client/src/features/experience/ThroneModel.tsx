@@ -5,7 +5,7 @@ const ThroneModel = () => {
   return (
     <Model
       path={romanAssets.throne}
-      position={[0, 2.3, -1.75]}
+      position={[0, 2.3, -1.95]}
       rotation={[0, 0, 0]}
       scale={2.0}
     />
