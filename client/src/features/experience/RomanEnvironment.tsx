@@ -9,8 +9,8 @@ const RomanEnvironment = () => {
      * MATERIALS
      */
     const floorMaterial = new THREE.MeshStandardMaterial({
-      color: "#26231f",
-      roughness: 0.72,
+      color: "#35312b",
+      roughness: 0.58,
     });
 
     const wallMaterial = new THREE.MeshStandardMaterial({
@@ -142,25 +142,104 @@ const RomanEnvironment = () => {
       group.add(columnGroup);
     });
 
+
     /*
-     * RAISED PLATFORM
-     */
-    const platformGeometry = new THREE.BoxGeometry(
-      7,
-      0.5,
-      3.2,
-    );
+ * CEREMONIAL ROMAN DAIS
+ */
 
-    const platform = new THREE.Mesh(
-      platformGeometry,
-      platformMaterial,
-    );
+/* Main foundation */
+const foundationGeometry = new THREE.BoxGeometry(
+  8.5,
+  0.36,
+  4.2,
+);
 
-    platform.position.set(0, 0.25, -1.7);
-    platform.castShadow = true;
-    platform.receiveShadow = true;
+const foundation = new THREE.Mesh(
+  foundationGeometry,
+  platformMaterial,
+);
 
-    group.add(platform);
+foundation.position.set(0, 0.18, -1.7);
+foundation.castShadow = true;
+foundation.receiveShadow = true;
+
+group.add(foundation);
+
+
+/* Middle tier */
+const middleTierGeometry = new THREE.BoxGeometry(
+  7.6,
+  0.28,
+  3.6,
+);
+
+const middleTier = new THREE.Mesh(
+  middleTierGeometry,
+  darkMarbleMaterial,
+);
+
+middleTier.position.set(0, 0.42, -1.7);
+middleTier.castShadow = true;
+middleTier.receiveShadow = true;
+
+group.add(middleTier);
+
+
+/* Upper ceremonial platform */
+const upperPlatformGeometry = new THREE.BoxGeometry(
+  6.8,
+  0.22,
+  2.8,
+);
+
+const upperPlatform = new THREE.Mesh(
+  upperPlatformGeometry,
+  platformMaterial,
+);
+
+upperPlatform.position.set(0, 0.63, -1.85);
+upperPlatform.castShadow = true;
+upperPlatform.receiveShadow = true;
+
+group.add(upperPlatform);
+
+
+/* Front lower step */
+const lowerStepGeometry = new THREE.BoxGeometry(
+  6.8,
+  0.2,
+  0.55,
+);
+
+const lowerStep = new THREE.Mesh(
+  lowerStepGeometry,
+  darkMarbleMaterial,
+);
+
+lowerStep.position.set(0, 0.10, 0.35);
+lowerStep.castShadow = true;
+lowerStep.receiveShadow = true;
+
+group.add(lowerStep);
+
+
+/* Front upper step */
+const upperStepGeometry = new THREE.BoxGeometry(
+  6.8,
+  0.18,
+  0.4,
+);
+
+const upperStep = new THREE.Mesh(
+  upperStepGeometry,
+  platformMaterial,
+);
+
+upperStep.position.set(0, 0.25, 0.02);
+upperStep.castShadow = true;
+upperStep.receiveShadow = true;
+
+group.add(upperStep);
 
     return group;
   }, []);

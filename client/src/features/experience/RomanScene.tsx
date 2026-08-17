@@ -1,13 +1,17 @@
 import { Canvas } from "@react-three/fiber";
 
 import RomanEnvironment from "./RomanEnvironment";
-import Senator from "./Senator";
-import Throne from "./Throne";
+import SenatorModel from "./SenatorModel";
+
 import CameraController from "./CameraController";
 import SceneLighting from "./SceneLighting";
+import CinematicEffects from "./CinematicEffects";
+import TorchLights from "./TorchLights";
+import TorchFlame from "./TorchFlame";
 import { sceneConfig } from "./scene.config";
 
 import type { SenateSection } from "./experience.types";
+import ThroneModel from "./ThroneModel";
 
 interface RomanSceneProps {
   activeSection: SenateSection;
@@ -49,19 +53,27 @@ const RomanScene = ({
 
       
 
-     
+     <TorchLights />
+
+     <TorchFlame
+       position={[-4.5, 3, -1.5]}
+      />
+
+     <TorchFlame
+       position={[4.5, 3, -1.5]}
+      />
 
       <RomanEnvironment />
 
-      <Throne />
+      <ThroneModel />
 
-      <Senator 
-        activeSection={activeSection}
-      />
+      <SenatorModel />
 
       <CameraController
         activeSection={activeSection}
       />
+
+      <CinematicEffects />
     </Canvas>
   );
 };
