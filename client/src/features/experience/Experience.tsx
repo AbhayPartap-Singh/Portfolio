@@ -9,11 +9,14 @@ import type { SenateSection } from "./experience.types";
 const Experience = () => {
   const [activeSection, setActiveSection] =
     useState<SenateSection>(null);
+  const [isChamberOpen, setIsChamberOpen] =
+  useState(false);
 
   return (
     <section className="experience">
       <RomanScene
         activeSection={activeSection}
+        onChestOpen={() => setIsChamberOpen(true)}
       />
 
       <div className="senate-identity">
@@ -32,12 +35,20 @@ const Experience = () => {
         </div>
       </div>
 
-      <div className="experience__interface">
-        <Navigation
-          activeSection={activeSection}
-          onSectionChange={setActiveSection}
-        />
-      </div>
+    <div
+  className={`experience__interface ${
+    isChamberOpen
+      ? "experience__interface--open"
+      : ""
+  }`}
+>
+  {isChamberOpen && (
+    <Navigation
+      activeSection={activeSection}
+      onSectionChange={setActiveSection}
+    />
+  )}
+</div>
     </section>
   );
 };

@@ -11,6 +11,8 @@ export const romanAssets = {
   statue:
     "/assets/models/roman/statues/statue.glb",
 
+  chest: "/assets/models/roman/chest/chest.glb",
+
   arch:
     "/assets/models/roman/architecture/arch.glb",
 

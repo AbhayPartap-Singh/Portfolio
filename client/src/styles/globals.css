@@ -96,11 +96,10 @@ a {
 
   text-align: center;
 
-  background: rgba(8, 7, 6, 0.22);
+ 
 
-  border: 1px solid rgba(197, 161, 90, 0.12);
 
-  backdrop-filter: blur(4px);
+
 
   transition:
     color 0.3s ease,
@@ -124,7 +123,7 @@ a {
 .navigation-item__label {
   font-family: "Cinzel", serif;
 
-  font-size: 0.95rem;
+  font-size: 1.25rem;
 
   font-weight: 600;
 
@@ -177,7 +176,7 @@ a {
 .navigation-item__line {
   width: 70px;
 
-  opacity: 1;
+  opacity: 0;
 }
 
 .navigation-item--top {
@@ -247,7 +246,7 @@ a {
 .senate-identity__title {
   font-family: "Cinzel", serif;
 
-  font-size: 0.82rem;
+  font-size: 1.95rem;
 
   font-weight: 600;
 
@@ -353,7 +352,7 @@ a {
 
   font-family: "Cinzel", serif;
 
-  font-size: 0.55rem;
+  font-size: 0.95rem;
 
   letter-spacing: 0.2em;
 
@@ -409,4 +408,36 @@ a {
   a {
     cursor: none;
   }
+}
+
+.experience__interface {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.experience__interface--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.experience__interface {
+  background: transparent !important;
+}
+
+.senate-navigation {
+  background: transparent !important;
+}
+
+.navigation-item {
+  background: transparent !important;
 }
