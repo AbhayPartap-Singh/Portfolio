@@ -7,11 +7,12 @@ import CameraController from "./CameraController";
 import SceneLighting from "./SceneLighting";
 import CinematicEffects from "./CinematicEffects";
 import TorchLights from "./TorchLights";
-import TorchFlame from "./TorchFlame";
+//import TorchFlame from "./TorchFlame";
 import { sceneConfig } from "./scene.config";
 
 import type { SenateSection } from "./experience.types";
 import ThroneModel from "./ThroneModel";
+import PillarModel from "./PillarModel";
 
 interface RomanSceneProps {
   activeSection: SenateSection;
@@ -39,13 +40,13 @@ const RomanScene = ({
       />
 
       <fog
-        attach="fog"
-        args={[
-          sceneConfig.colors.background,
-          8,
-          20,
-        ]}
-      />
+  attach="fog"
+  args={[
+    sceneConfig.colors.background,
+    12,
+    28,
+  ]}
+/>
 
       <SceneLighting
         activeSection={activeSection}
@@ -55,19 +56,33 @@ const RomanScene = ({
 
      <TorchLights />
 
-     <TorchFlame
-       position={[-4.5, 3, -1.5]}
-      />
-
-     <TorchFlame
-       position={[4.5, 3, -1.5]}
-      />
+  
 
       <RomanEnvironment />
 
       <ThroneModel />
 
       <SenatorModel />
+
+      <PillarModel
+  position={[-5.5, 0, -2.2]}
+  scale={1}
+/>
+
+<PillarModel
+  position={[-3.7, 0, -2.2]}
+  scale={1}
+/>
+
+<PillarModel
+  position={[3.7, 0, -2.2]}
+  scale={1}
+/>
+
+<PillarModel
+  position={[5.5, 0, -2.2]}
+  scale={1}
+/>
 
       <CameraController
         activeSection={activeSection}

@@ -13,4 +13,7 @@ export const romanAssets = {
 
   arch:
     "/assets/models/roman/architecture/arch.glb",
+
+  pillar:
+    "/assets/models/roman/pillars/pillar.glb"
 } as const;
